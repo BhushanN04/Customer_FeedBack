@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>View Feedback (Admin)</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+            border: 1px solid #ccc;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+
+        .message-box {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border: 1px solid #ddd;
+            white-space: pre-wrap;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 6px 10px;
+            text-decoration: none;
+            color: white;
+            background-color: #4CAF50;
+            margin-right: 5px;
+        }
+
+        .btn-delete {
+            background-color: #f44336;
+        }
+
+        hr {
+            margin: 15px 0;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="container">
+        <h2>Feedback Details</h2>
+
+        <div class="feedback-detail">
+            <p><strong>ID:</strong> 
+                <span th:text="${feedback.id}">1</span>
+            </p>
+
+            <p><strong>Date:</strong> 
+                <span th:text="${feedback.date}">2024-02-09</span>
+            </p>
+
+            <p><strong>User:</strong> 
+                <span th:text="${feedback.user.username}">User</span> 
+                (<span th:text="${feedback.user.email}">user@example.com</span>)
+            </p>
+
+            <hr>
+
+            <p><strong>Message:</strong></p>
+            <div class="message-box" 
+                 th:text="${feedback.message}">
+                Feedback message content...
+            </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <a th:href="@{/admin/feedback/edit/{id}(id=${feedback.id})}" 
+               class="btn">Edit</a>
+
+            <a th:href="@{/admin/feedback/delete/{id}(id=${feedback.id})}" 
+               class="btn btn-delete"
+               onclick="return confirm('Are you sure?')">
+               Delete
+            </a>
+
+            <a th:href="@{/admin/dashboard}" 
+               class="btn" 
+               style="background-color: #00bcd4;">
+               Back to Dashboard
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>

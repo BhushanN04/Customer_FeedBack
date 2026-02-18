@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Edit Feedback (Admin)</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+            border: 1px solid #ccc;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: blue;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="container">
+        <h2>Edit Feedback</h2>
+
+        <form th:action="@{/admin/feedback/update}" th:object="${feedback}" method="post">
+            <input type="hidden" th:field="*{id}" />
+            <input type="hidden" th:field="*{user}" />
+            <input type="hidden" th:field="*{date}" />
+
+            <label>Feedback Message:</label>
+            <textarea th:field="*{message}" rows="5" required></textarea>
+
+            <button type="submit" class="btn">Update Feedback</button>
+        </form>
+
+        <div style="margin-top: 15px;">
+            <a th:href="@{/admin/dashboard}">Cancel</a>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            text-align:center;
+            padding: 20px;
+            margin: auto;
+            max-width: 800px;
+            border: 1px solid #ccc;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+
+        .btn-sm {
+            padding: 5px 8px;
+            text-decoration: none;
+            color: white;
+            background-color:#808080;
+            margin-right: 5px;
+        }
+
+        .btn-delete {
+            background-color: #808080;
+        }
+
+        .logout-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        button {
+            padding: 5px 8px;
+            background-color: #808080;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="container">
+        <h2>Admin Feedback Dashboard</h2>
+
+        <table>
+            <thead style="background-color:silver;color:black">
+                <tr>
+                    <th>ID</th>
+                    <th>Feedback</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="fb : ${feedbacks}">
+                    <td th:text="${fb.id}">1</td>
+                    <td th:text="${fb.message}">Message</td>
+                    <td th:text="${fb.date}">2024-02-09</td>
+                    <td>
+                        <a th:href="@{/admin/feedback/view/{id}(id=${fb.id})}" 
+                           class="btn-sm" 
+                           style="background-color: #808080;">View</a>
+
+                        <a th:href="@{/admin/feedback/edit/{id}(id=${fb.id})}" 
+                           class="btn-sm">Edit</a>
+
+                        <a th:href="@{/admin/feedback/delete/{id}(id=${fb.id})}" 
+                           class="btn-sm btn-delete">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="logout-container">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
